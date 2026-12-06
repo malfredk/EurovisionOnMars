@@ -1,7 +1,7 @@
-﻿@using EurovisionOnMars.Dto.Players.GetRatings
+@using EurovisionOnMars.Dto.Players.GetRatings
 @using EurovisionOnMars.Dto.Players.ResolveTieBreak
 @using MudBlazor.Utilities
-@inject HttpClient Http
+@inject PlayerRatingsApi Api
 @inject ISnackbar Snackbar
 
 <style>
@@ -149,7 +149,7 @@
             return;
         }
 
-        var response = await Http.PatchAsJsonAsync($"/api/players/{PlayerId}/predictions/tie-break", request);
+        using var response = await Api.ResolveTieBreakAsync(PlayerId, request);
         
         if (response.IsSuccessStatusCode)
         {

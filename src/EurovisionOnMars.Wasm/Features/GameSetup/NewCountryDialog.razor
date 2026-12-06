@@ -1,5 +1,5 @@
-﻿@using EurovisionOnMars.Dto.Countries
-@inject HttpClient Http
+@using EurovisionOnMars.Dto.Countries
+@inject GameSetupApi Api
 @inject ISnackbar Snackbar
 
 <MudDialog>
@@ -54,7 +54,7 @@
             return;
         }
 
-        var response = await Http.PostAsJsonAsync<NewCountryRequestDto>("/api/countries/", countryRequest);
+        using var response = await Api.CreateCountryAsync(countryRequest);
         if (response.IsSuccessStatusCode)
         {
             var country = await response.Content.ReadFromJsonAsync<CountryDto>();
