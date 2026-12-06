@@ -1,6 +1,6 @@
-﻿@page "/"
+@page "/"
 
-@inject HttpClient Http
+@inject JoinGameApi Api
 @inject ISnackbar Snackbar
 @inject NavigationManager NavigationManager
 
@@ -44,7 +44,7 @@
             return;
         }
 
-        var response = await Http.PostAsJsonAsync<string>("/api/players/", newUsername);
+        using var response = await Api.CreatePlayerAsync(newUsername);
         if (response.IsSuccessStatusCode)
         {
             playerId = await response.Content.ReadFromJsonAsync<int>();
@@ -77,7 +77,7 @@
             return;
         }
 
-        var response = await Http.GetAsync($"/api/players/{existingUsername}");
+        using var response = await Api.FindPlayerAsync(existingUsername);
         if (response.IsSuccessStatusCode)
         {
             playerId = await response.Content.ReadFromJsonAsync<int>();

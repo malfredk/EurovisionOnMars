@@ -1,7 +1,7 @@
-﻿@page "/resultat/{playerId:int?}"
+@page "/resultat/{playerId:int?}"
 @using EurovisionOnMars.Dto.GameResults.GetPlayerResults
 
-@inject HttpClient Http
+@inject ResultsApi Api
 @inject ISnackbar Snackbar
 
 <NavigationBar PlayerId="@PlayerId"></NavigationBar>
@@ -47,7 +47,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var response = await Http.GetAsync("/api/game-results");
+        using var response = await Api.GetStandingsAsync();
         if (response.IsSuccessStatusCode)
         {
             PlayerGameResults = await response.Content.ReadFromJsonAsync<List<PlayerGameResultDto>>();

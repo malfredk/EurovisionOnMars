@@ -1,7 +1,7 @@
-﻿@page "/oppsett"
+@page "/oppsett"
 @using EurovisionOnMars.Dto.Countries
 
-@inject HttpClient Http
+@inject GameSetupApi Api
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
@@ -68,7 +68,7 @@
             return;
         }
 
-        var response = await Http.PatchAsJsonAsync<int>($"/api/countries/{country.Id}/rank", (int)updatedRank!);
+        using var response = await Api.UpdateRankAsync(country.Id, (int)updatedRank!);
         if (response.IsSuccessStatusCode)
         {
             country.ActualRank = (int)updatedRank!;
@@ -83,7 +83,7 @@
 
     private async Task FetchCountries()
     {
-        var response = await Http.GetAsync("/api/countries");
+        using var response = await Api.GetCountriesAsync();
         if (response.IsSuccessStatusCode)
         {
             Countries = await response.Content.ReadFromJsonAsync<List<CountryDto>>();
@@ -118,7 +118,7 @@
 
     private async Task CalculateResult()
     {
-        var response = await Http.PostAsync("/api/game-results/calculate", null);
+        using var response = await Api.CalculateResultsAsync();
         if (response.IsSuccessStatusCode)
         {
             Snackbar.Add("kalkulering av resultat var vellykket", Severity.Success);

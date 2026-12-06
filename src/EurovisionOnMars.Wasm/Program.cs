@@ -1,4 +1,8 @@
 using EurovisionOnMars.Wasm;
+using EurovisionOnMars.Wasm.Features.GameSetup;
+using EurovisionOnMars.Wasm.Features.JoinGame;
+using EurovisionOnMars.Wasm.Features.PlayerRatings;
+using EurovisionOnMars.Wasm.Features.Results;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MudBlazor;
@@ -11,6 +15,10 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddScoped(sp => new HttpClient {
     BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) 
 });
+builder.Services.AddScoped<GameSetupApi>();
+builder.Services.AddScoped<JoinGameApi>();
+builder.Services.AddScoped<PlayerRatingsApi>();
+builder.Services.AddScoped<ResultsApi>();
 builder.Services.AddMudServices(config =>
 {
     config.SnackbarConfiguration.PositionClass = Defaults.Classes.Position.BottomRight;

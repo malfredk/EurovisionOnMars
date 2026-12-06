@@ -1,8 +1,8 @@
-﻿@page "/stemmeskjema/{playerId:int}"
+@page "/stemmeskjema/{playerId:int}"
 
 @using EurovisionOnMars.Dto.Players.GetRatings
 
-@inject HttpClient Http
+@inject PlayerRatingsApi Api
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
@@ -95,7 +95,7 @@
 
     private async Task FetchRatings()
     {
-        var response = await Http.GetAsync($"/api/players/{PlayerId}/ratings");
+        using var response = await Api.GetRatingsAsync(PlayerId);
         if (response.IsSuccessStatusCode)
         {
             PlayerRatings = await response.Content.ReadFromJsonAsync<List<PlayerRatingDto>>();

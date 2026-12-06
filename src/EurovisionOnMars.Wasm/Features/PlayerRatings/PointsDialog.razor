@@ -1,6 +1,6 @@
-﻿@using EurovisionOnMars.Dto.Players.GetRatings
+@using EurovisionOnMars.Dto.Players.GetRatings
 @using EurovisionOnMars.Dto.Players.RateCountry
-@inject HttpClient Http
+@inject PlayerRatingsApi Api
 @inject ISnackbar Snackbar
 
 <MudDialog>
@@ -80,7 +80,7 @@
             return;
         }
 
-        var response = await Http.PatchAsJsonAsync<RateCountryRequestDto>($"/api/players/{PlayerId}/ratings/{Rating.Id}/", ratingRequest);
+        using var response = await Api.UpdateRatingAsync(PlayerId, Rating.Id, ratingRequest);
         if (response.IsSuccessStatusCode)
         {
             Snackbar.Add("avstemning lagret", Severity.Success);
