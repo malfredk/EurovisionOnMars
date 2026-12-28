@@ -1,37 +1,11 @@
-﻿@page "/"
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Components.Web;
+using MudBlazor;
 
-@inject HttpClient Http
-@inject ISnackbar Snackbar
-@inject NavigationManager NavigationManager
+namespace EurovisionOnMars.Wasm.Features.Home;
 
-<NavigationBar></NavigationBar>
-
-<MudGrid Spacing="1" Class="align-end">
-    <MudItem>
-        <MudTextField @bind-Value="newUsername" OnKeyDown="HandleEnterNew" Label="ny spiller"></MudTextField>
-    </MudItem>
-    <MudItem>
-        <MudButton 
-            Variant="Variant.Filled" Color="Color.Secondary" 
-            OnClick="CreatePlayer">
-                spill
-        </MudButton>
-    </MudItem>
-</MudGrid>
-<MudGrid Spacing="1" Class="align-end">
-    <MudItem>
-        <MudTextField @bind-Value="existingUsername" OnKeyDown="HandleEnterExisting" Label="eksisterende spiller"></MudTextField>
-    </MudItem>
-    <MudItem>
-        <MudButton 
-            Variant="Variant.Filled" Color="Color.Secondary"
-            OnClick="GetPlayer">
-                spill
-        </MudButton>
-    </MudItem>
-</MudGrid>
-
-@code {
+public partial class HomePage
+{
     private string? newUsername;
     private string? existingUsername;
     private int? playerId;

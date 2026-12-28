@@ -1,0 +1,32 @@
+﻿@page "/"
+
+@inject HttpClient Http
+@inject ISnackbar Snackbar
+@inject NavigationManager NavigationManager
+
+<NavigationBar></NavigationBar>
+
+<MudGrid Spacing="1" Class="align-end">
+    <MudItem>
+        <MudTextField @bind-Value="newUsername" OnKeyDown="HandleEnterNew" Label="ny spiller"></MudTextField>
+    </MudItem>
+    <MudItem>
+        <MudButton 
+            Variant="Variant.Filled" Color="Color.Secondary" 
+            OnClick="CreatePlayer">
+                spill
+        </MudButton>
+    </MudItem>
+</MudGrid>
+<MudGrid Spacing="1" Class="align-end">
+    <MudItem>
+        <MudTextField @bind-Value="existingUsername" OnKeyDown="HandleEnterExisting" Label="eksisterende spiller"></MudTextField>
+    </MudItem>
+    <MudItem>
+        <MudButton 
+            Variant="Variant.Filled" Color="Color.Secondary"
+            OnClick="GetPlayer">
+                spill
+        </MudButton>
+    </MudItem>
+</MudGrid>

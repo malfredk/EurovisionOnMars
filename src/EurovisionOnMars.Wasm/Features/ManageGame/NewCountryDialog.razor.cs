@@ -1,41 +1,12 @@
-﻿@using EurovisionOnMars.Dto.Countries
-@inject HttpClient Http
-@inject ISnackbar Snackbar
+using System.Net.Http.Json;
+using EurovisionOnMars.Dto.Countries;
+using Microsoft.AspNetCore.Components;
+using MudBlazor;
 
-<MudDialog>
-    <DialogContent>
-        <MudForm>
-            <MudGrid>
-                <MudItem>
-                    <MudNumericField
-                        @bind-Value="number"
-                        Label="nummer"
-                        Variant="Variant.Outlined"
-                        Step="1" Min="1" Max="26"/>
-                </MudItem>
-                <MudItem>
-                    <MudTextField 
-                        @bind-Value="name"
-                        Label="navn"
-                        Variant="Variant.Outlined"/>
-                </MudItem>
-            </MudGrid>
-        </MudForm>
-    </DialogContent>
-    <DialogActions>
-        <MudIconButton 
-            Variant="Variant.Filled" Color="Color.Secondary"
-            Icon="@Icons.Material.Filled.Check"
-            OnClick="CreateCountry">
-        </MudIconButton>
-        <MudIconButton Variant="Variant.Filled" Color="Color.Secondary"
-            Icon="@Icons.Material.Filled.Close"
-            OnClick="Cancel">
-        </MudIconButton>
-    </DialogActions>
-</MudDialog>
+namespace EurovisionOnMars.Wasm.Features.ManageGame;
 
-@code {
+public partial class NewCountryDialog
+{
     [CascadingParameter] IMudDialogInstance Dialog { get; set; }
 
     private int? number;

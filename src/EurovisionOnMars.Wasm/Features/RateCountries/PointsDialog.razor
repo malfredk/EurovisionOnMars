@@ -1,0 +1,49 @@
+﻿@using EurovisionOnMars.Dto.Players.GetRatings
+@using EurovisionOnMars.Dto.Players.RateCountry
+@inject HttpClient Http
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <DialogContent>
+        <MudForm>
+            <MudGrid>
+                <MudItem>
+                    <MudNumericField 
+                        Value="@category1" 
+                        Label="låt" 
+                        Variant="Variant.Outlined" 
+                        Step="1" Min="1" Max="12" 
+                        ValueChanged="(int? newPoints) => HandlePointsChange(category1, newPoints, (points) => category1 = points)"/>
+                </MudItem>
+                <MudItem>
+                    <MudNumericField 
+                        Value="@category2" 
+                        Label="opptreden" 
+                        Variant="Variant.Outlined" 
+                        Step="1" Min="1" Max="12"
+                        ValueChanged="(int? newPoints) => HandlePointsChange(category2, newPoints, (points) => category2 = points)" />
+                </MudItem>
+                <MudItem>
+                    <MudNumericField 
+                        Value="@category3" 
+                        Label="mgp-faktor" 
+                        Variant="Variant.Outlined" 
+                        Step="1" Min="1" Max="12"
+                        ValueChanged="(int? newPoints) => HandlePointsChange(category3, newPoints, (points) => category3 = points)" />
+                </MudItem>
+            </MudGrid>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton 
+            Variant="Variant.Filled" Color="Color.Secondary"
+            OnClick="UpdateRating">
+                stem
+        </MudButton>
+        <MudIconButton 
+            Variant="Variant.Filled" Color="Color.Secondary"
+            Icon="@Icons.Material.Filled.Close"
+            OnClick="Cancel">
+        </MudIconButton>
+    </DialogActions>
+</MudDialog>

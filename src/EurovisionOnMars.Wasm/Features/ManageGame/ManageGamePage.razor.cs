@@ -1,54 +1,11 @@
-﻿@page "/oppsett"
-@using EurovisionOnMars.Dto.Countries
+using System.Net.Http.Json;
+using EurovisionOnMars.Dto.Countries;
+using MudBlazor;
 
-@inject HttpClient Http
-@inject ISnackbar Snackbar
-@inject IDialogService DialogService
+namespace EurovisionOnMars.Wasm.Features.ManageGame;
 
-<NavigationBar></NavigationBar>
-
-<MudTable 
-    T="CountryDto"
-    Items="@Countries"
-    Breakpoint="Breakpoint.None"
-    Hover=true RowClass="cursor-pointer"
-    CanCancelEdit=true
-    @bind-SelectedItem="selectedCountry"
-    EditTrigger="TableEditTrigger.RowClick"
-    OnCommitEditClick="@(async () => await UpdateRank(selectedCountry))"
-    RowEditPreview="SetUpdatedRank"
-    Class="mb-2">
-    <ToolBarContent>
-        <MudIconButton
-            Icon="@Icons.Material.Filled.Add" Color="Color.Primary"
-            OnClick="CreateCountry"
-            Disabled="disableAddButton">
-        </MudIconButton>
-        <MudIconButton
-            Icon="@Icons.Material.Filled.Calculate" Color="Color.Primary" 
-            OnClick="CalculateResult">
-        </MudIconButton>
-    </ToolBarContent>
-    <HeaderContent>
-        <MudTh>#</MudTh>
-        <MudTh>land</MudTh>
-        <MudTh>plassering</MudTh>
-    </HeaderContent>
-    <RowTemplate Context="country">
-        <MudTd DataLabel="#">@country.Number</MudTd>
-        <MudTd DataLabel="land">@country.Name</MudTd>
-        <MudTd DataLabel="plassering">@country.ActualRank</MudTd>
-    </RowTemplate>
-    <RowEditingTemplate Context="country">
-        <MudTd DataLabel="#">@country.Number</MudTd>
-        <MudTd DataLabel="land">@country.Name</MudTd>
-        <MudTd DataLabel="plassering">
-            <MudNumericField @bind-Value="updatedRank" Min="1" Max="26"></MudNumericField>
-        </MudTd>
-    </RowEditingTemplate>
-</MudTable>
-
-@code {
+public partial class ManageGamePage
+{
     public List<CountryDto> Countries = new ();
     private CountryDto? selectedCountry;
     private int? updatedRank;

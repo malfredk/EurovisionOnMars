@@ -1,42 +1,12 @@
-﻿@page "/resultat/{playerId:int?}"
-@using EurovisionOnMars.Dto.GameResults.GetPlayerResults
+using System.Net.Http.Json;
+using EurovisionOnMars.Dto.GameResults.GetPlayerResults;
+using Microsoft.AspNetCore.Components;
+using MudBlazor;
 
-@inject HttpClient Http
-@inject ISnackbar Snackbar
+namespace EurovisionOnMars.Wasm.Features.Leaderboard;
 
-<NavigationBar PlayerId="@PlayerId"></NavigationBar>
-
-<MudTable 
-    Items="@PlayerGameResults"
-    Breakpoint="Breakpoint.None"
-    Class="mb-2">
-    <HeaderContent>
-        <MudTh>plassering</MudTh>
-        <MudTh>poeng</MudTh>
-        <MudTh>spiller</MudTh>
-    </HeaderContent>
-    <RowTemplate Context="playerGameResult">
-        <MudTd DataLabel="plassering">
-            @playerGameResult.Rank
-            @if(playerGameResult.Rank == 1)
-            {
-                <MudIcon Icon="@MEDAL_ICON" Style="color: #d4af37;"></MudIcon>
-            }
-            @if (playerGameResult.Rank == 2)
-            {
-                <MudIcon Icon="@MEDAL_ICON" Style="color: #c0c0c0"></MudIcon>
-            }
-            @if (playerGameResult.Rank == 3)
-            {
-                <MudIcon Icon="@MEDAL_ICON" Style="color: #cd7f32"></MudIcon>
-            }
-        </MudTd>
-        <MudTd DataLabel="poeng">@playerGameResult.TotalPoints</MudTd>
-        <MudTd DataLabel="spiller">@playerGameResult.PlayerUsername</MudTd>
-    </RowTemplate>
-</MudTable>
-
-@code {
+public partial class LeaderboardPage
+{
     [Parameter] public int? PlayerId { get; set; }
 
     public List<PlayerGameResultDto> PlayerGameResults { get; set; } = new();
