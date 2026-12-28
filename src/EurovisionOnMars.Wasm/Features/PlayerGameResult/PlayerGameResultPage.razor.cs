@@ -3,9 +3,9 @@ using EurovisionOnMars.Dto.Players.GetRatingGameResults;
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
 
-namespace EurovisionOnMars.Wasm.Features.ScoreBreakdown;
+namespace EurovisionOnMars.Wasm.Features.PlayerGameResult;
 
-public partial class ScoreBreakdownPage
+public partial class PlayerGameResultPage
 {
     [Parameter] public int PlayerId { get; set; }
     public List<RatingGameResultDto> RatingGameResults { get; set; }

@@ -3,9 +3,9 @@ using EurovisionOnMars.Dto.GameResults.GetPlayerResults;
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
 
-namespace EurovisionOnMars.Wasm.Features.Leaderboard;
+namespace EurovisionOnMars.Wasm.Features.GameResult;
 
-public partial class LeaderboardPage
+public partial class GameResultPage
 {
     [Parameter] public int? PlayerId { get; set; }
 
