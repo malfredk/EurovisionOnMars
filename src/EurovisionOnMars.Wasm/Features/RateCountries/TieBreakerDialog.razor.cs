@@ -1,87 +1,14 @@
-﻿@using EurovisionOnMars.Dto.Players.GetRatings
-@using EurovisionOnMars.Dto.Players.ResolveTieBreak
-@using MudBlazor.Utilities
-@inject HttpClient Http
-@inject ISnackbar Snackbar
+using System.Net.Http.Json;
+using EurovisionOnMars.Dto.Players.GetRatings;
+using EurovisionOnMars.Dto.Players.ResolveTieBreak;
+using Microsoft.AspNetCore.Components;
+using MudBlazor;
+using MudBlazor.Utilities;
 
-<style>
-    .tie-rating-row {
-        padding: 10px 12px;
-        margin-bottom: 8px;
-        min-height: 48px;
-        cursor: grab;
-        user-select: none;
-    }
+namespace EurovisionOnMars.Wasm.Features.RateCountries;
 
-    .tie-rating-row:active {
-        cursor: grabbing;
-    }
-</style>
-
-<MudDialog>
-    <DialogContent>
-        <MudText Class="mb-4">dra og dropp for å rangere land med samme plassering</MudText>
-        
-        <MudDropContainer T="TieRating"
-                          Items="@_orderedRatings"
-                          ItemsSelector="@( (item, zone) => item.Zone == zone )"
-                          ItemDropped="OnItemDropped">
-
-            <ChildContent>
-                <MudPaper>
-                        <MudDropZone T="TieRating"
-                            Identifier="@ZONE_ID"
-                            AllowReorder="true"/>
-                </MudPaper>
-            </ChildContent>
-
-            <ItemRenderer>
-                <div @key="context.PredictionId" 
-                     class="tie-rating-row">
-
-                    <MudGrid AlignItems="AlignItems.Center">
-                        <MudItem>
-                            <MudText>
-                                @{
-                                    var showDemotedRanks =
-                                        _tieBreakAlreadyResolved || _userReordered;
-
-                                    var displayRank =
-                                        _calculatedRank +
-                                        (showDemotedRanks ? context.Order : 0);
-                                }
-
-                                @displayRank
-                            </MudText>
-                        </MudItem>
-
-                        <MudItem>
-                            <MudText>
-                                @context.CountryName
-                            </MudText>
-                        </MudItem>
-                    </MudGrid>
-                </div>
-            </ItemRenderer>
-
-        </MudDropContainer>
-    </DialogContent>
-
-    <DialogActions>
-        <MudIconButton Variant="Variant.Filled" Color="Color.Secondary"
-                       Icon="@Icons.Material.Filled.Check"
-                       Disabled="!_userReordered"
-                       OnClick="SavePredictions">
-        </MudIconButton>
-        <MudIconButton Variant="Variant.Filled" Color="Color.Secondary"
-                       Icon="@Icons.Material.Filled.Close"
-                       OnClick="Cancel">
-        </MudIconButton>
-    </DialogActions>
-</MudDialog>
-
-
-@code {
+public partial class TieBreakerDialog
+{
     [CascadingParameter] public IMudDialogInstance Dialog { get; set; } = default!;
     
     [Parameter] public int PlayerId { get; set; }

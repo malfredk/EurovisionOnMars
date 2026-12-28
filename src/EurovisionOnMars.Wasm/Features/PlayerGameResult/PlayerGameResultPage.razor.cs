@@ -1,40 +1,12 @@
-﻿@page "/stemmeskjema/{playerId:int}/resultat"
-@using EurovisionOnMars.Dto.Players.GetRatingGameResults
+using System.Net.Http.Json;
+using EurovisionOnMars.Dto.Players.GetRatingGameResults;
+using Microsoft.AspNetCore.Components;
+using MudBlazor;
 
-@inject HttpClient Http
-@inject ISnackbar Snackbar
+namespace EurovisionOnMars.Wasm.Features.PlayerGameResult;
 
-<NavigationBar PlayerId="@PlayerId"></NavigationBar>
-
-<MudTable
-    Items="@RatingGameResults"
-    Breakpoint="Breakpoint.None"
-    Class="mb-2">
-    <HeaderContent>
-        <MudTh>faktisk plassering</MudTh>
-        <MudTh>land</MudTh>
-        <MudTh>differanse</MudTh>
-        <MudTh>bonus</MudTh>
-    </HeaderContent>
-    <RowTemplate Context="ratingGameResult">
-        <MudTd DataLabel="faktisk plassering">@ratingGameResult.Country.ActualRank</MudTd>
-        <MudTd DataLabel="land">@ratingGameResult.Country.Name</MudTd>
-        <MudTd DataLabel="differanse i plassering">
-            @GetAbsoluteRankDifference(ratingGameResult)
-            @if (GetArrowDirection(ratingGameResult) == ArrowDirection.UP)
-            {
-                <MudIcon Icon="@Icons.Material.Filled.KeyboardArrowUp" Size="Size.Small"></MudIcon>
-            }
-            @if (GetArrowDirection(ratingGameResult) == ArrowDirection.DOWN)
-            {
-                <MudIcon Icon="@Icons.Material.Filled.KeyboardArrowDown" Size="Size.Small"></MudIcon>
-            }
-        </MudTd>
-        <MudTd DataLabel="bonuspoeng">@ratingGameResult.BonusPoints</MudTd>
-    </RowTemplate>
-</MudTable>
-
-@code {
+public partial class PlayerGameResultPage
+{
     [Parameter] public int PlayerId { get; set; }
     public List<RatingGameResultDto> RatingGameResults { get; set; }
 

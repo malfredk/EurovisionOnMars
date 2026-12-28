@@ -1,68 +1,12 @@
-﻿@page "/stemmeskjema/{playerId:int}"
+using System.Net.Http.Json;
+using EurovisionOnMars.Dto.Players.GetRatings;
+using Microsoft.AspNetCore.Components;
+using MudBlazor;
 
-@using EurovisionOnMars.Dto.Players.GetRatings
+namespace EurovisionOnMars.Wasm.Features.RateCountries;
 
-@inject HttpClient Http
-@inject ISnackbar Snackbar
-@inject IDialogService DialogService
-
-<style>
-    .extra-small-icon {
-        font-size: 12px;
-    }
-</style>
-
-<NavigationBar PlayerId="@PlayerId"></NavigationBar>
-
-<MudTable 
-    T="PlayerRatingDto" 
-    Items="@PlayerRatings" 
-    OnRowClick="HandleSelectRating"
-    Breakpoint="Breakpoint.None" 
-    Hover=true RowClass="cursor-pointer"
-    Class="mb-2">
-    <HeaderContent>
-        <MudTh>
-            <MudTableSortLabel SortBy="new Func<PlayerRatingDto, object>(r => r.Country.Number)">
-                    #
-            </MudTableSortLabel>
-        </MudTh>
-        <MudTh>land</MudTh>
-        <MudTh>
-            <MudTableSortLabel SortBy="new Func<PlayerRatingDto, object>(r => (r.Prediction.PredictedRank ?? 0))">
-                    <MudIcon Icon="@PODIUM_ICON"></MudIcon>
-            </MudTableSortLabel>
-        </MudTh>
-        <MudTh>poeng</MudTh>
-    </HeaderContent>
-    <RowTemplate Context="rating">
-        <MudTd DataLabel="nummer">@rating.Country.Number</MudTd>
-        <MudTd DataLabel="land">@rating.Country.Name</MudTd>
-        <MudTd DataLabel="plassering">
-            @rating.Prediction.PredictedRank
-            @if (IsTied(rating))
-            {
-                <MudIconButton 
-                    Icon="@Icons.Material.Filled.SwapVert"
-                    OnClick="@(async () => await HandleTieBreak(rating))">
-                </MudIconButton>
-            }
-        </MudTd>
-        <MudTd DataLabel="poengsum">
-            @rating.Prediction.TotalGivenPoints
-            @for (int tenPointer = 0; tenPointer < CalculateNumberOfSpecialPoints(rating, 10); tenPointer++)
-            {
-                <MudIcon Icon="@Icons.Material.Filled.StarHalf" Class="extra-small-icon" Color="Color.Secondary"></MudIcon>
-            }
-            @for (int twelvePointer = 0; twelvePointer < CalculateNumberOfSpecialPoints(rating, 12); twelvePointer++)
-            {
-                <MudIcon Icon="@Icons.Material.Filled.Star" Class="extra-small-icon" Color="Color.Secondary"></MudIcon>
-            }
-        </MudTd>
-    </RowTemplate>
-</MudTable>
-
-@code {
+public partial class RateCountriesPage
+{
     [Parameter] public int PlayerId { get; set; }
     public List<PlayerRatingDto> PlayerRatings { get; set; } = new ();
 
